@@ -1,10 +1,18 @@
-# KAGE (影) — Developer-First Autonomous Browser & Instrumentation Workstation
+# Arbelune: Governed Browser Runtime for AI Agents
+
+Arbelune is the evolution of the project formerly known as KAGE (影), now with its own home at arbelune.vercel.app.
+
+## Governed actions. Verified outcomes. Humans in control.
+
+- Governed Actions: every browser mutation passes through a policy-adjudicated Rust Tool Bus with an append-only, SHA-256 hash-chained audit ledger. The AI never drives the Chrome DevTools Protocol directly.
+- Verified Outcomes: a deterministic verifier checks live DOM transitions after each action before the agent moves on, so the agent cannot report success that did not happen.
+- Human Control: a supervisory takeover and an atomic STOP close the gate to new agent actions instantly.
 
 ## Executive Overview
 
-KAGE is an independent, developer-first desktop browser and instrumentation workstation engineered from the ground up to fuse web standards execution, deep runtime DevTools, an automated Testing Lab, and an autonomous AI agent into a singular, cohesive developer environment. Built with Tauri v2 (Rust), Chromium Embedded Framework (CEF 152), and a bespoke Liquid Glass React 18 frontend, KAGE abandons the brittle extension model in favor of full ownership over the browser shell, tab lifecycle, omnibox, and execution policies.
+Arbelune is an independent, developer-first desktop browser and instrumentation workstation engineered from the ground up to fuse web standards execution, deep runtime DevTools, an automated Testing Lab, and an autonomous AI agent into a singular, cohesive developer environment. Built with Tauri v2 (Rust), Chromium Embedded Framework (CEF 152), and a bespoke Liquid Glass React 18 frontend, Arbelune abandons the brittle extension model in favor of full ownership over the browser shell, tab lifecycle, omnibox, and execution policies.
 
-Rather than bolting an ungrounded chat assistant onto a consumer browser, KAGE introduces an active Context Engine and a permission-adjudicated Rust Tool Bus that bridges the Chrome DevTools Protocol (CDP). Every developer query—from layout shifts and cascade anomalies to network race conditions—is resolved against live, verified browser state with zero hallucination.
+Rather than bolting an ungrounded chat assistant onto a consumer browser, Arbelune introduces an active Context Engine and a permission-adjudicated Rust Tool Bus that bridges the Chrome DevTools Protocol (CDP). Every developer query, from layout shifts and cascade anomalies to network race conditions, is resolved against live, verified browser state with zero hallucination.
 
 ## The Engineering Problem: The Fragmented Developer Loop
 
@@ -14,14 +22,14 @@ Modern web engineering forces developers to continually juggle four disjointed t
 3. External AI Interfaces: Generic chatbots fed incomplete, copy-pasted HTML snippets or lossy screenshots stripped of actual runtime computed styles, execution context, and event listeners.
 4. End-to-End Automation Frameworks: Standalone test runners where reproducing a bug requires writing boilerplate scripts from scratch.
 
-This disconnect throws away critical state at every boundary. KAGE solves this by recognizing that the browser is the only environment that simultaneously possesses the full DOM tree, box model, accessibility tree, network graph, and JavaScript runtime.
+This disconnect throws away critical state at every boundary. Arbelune solves this by recognizing that the browser is the only environment that simultaneously possesses the full DOM tree, box model, accessibility tree, network graph, and JavaScript runtime.
 
 ## Architectural Philosophy & Core Tenets
 
-KAGE is constructed upon five foundational engineering invariants:
-1. Never Rebuild What Chromium Solved: Chromium/Blink handles web standards, HTML5 parsing, V8 JavaScript execution, WebGPU/WebGL rendering, and sandboxed process isolation via CEF. KAGE owns the shell, chrome, window management, and developer experience.
+Arbelune is constructed upon five foundational engineering invariants:
+1. Never Rebuild What Chromium Solved: Chromium/Blink handles web standards, HTML5 parsing, V8 JavaScript execution, WebGPU/WebGL rendering, and sandboxed process isolation via CEF. Arbelune owns the shell, chrome, window management, and developer experience.
 2. Everything Is a Governed Tool Call: Neither built-in UI panels nor autonomous AI agents receive unfettered browser access. All inspections, DOM queries, script evaluations, and network throttles route through a centralized Rust Tool Bus governed by two-stage fail-closed policies and cryptographic SHA-256 audit logs.
-3. Context Is Assembled, Never Dumped: Rather than serializing entire megabyte-scale DOM trees into prompt contexts, KAGE's Context Engine extracts, redacts, ranks, and token-budgets the minimal semantic slice required for accurate reasoning.
+3. Context Is Assembled, Never Dumped: Rather than serializing entire megabyte-scale DOM trees into prompt contexts, Arbelune's Context Engine extracts, redacts, ranks, and token-budgets the minimal semantic slice required for accurate reasoning.
 4. Untrusted By Default: Web page content, console strings, and HTTP response bodies are strictly classified as untrusted data surfaces to prevent prompt injection and side-channel leakage.
 5. Liquid Glass Aesthetic: High spatial clarity, translucent visual depth, and anime-futuristic obsidian/crimson palettes replace crowded DevTools walls with progressive disclosure and focused workflows.
 
@@ -40,7 +48,7 @@ KAGE is constructed upon five foundational engineering invariants:
 - Direct Developer Port Bridge: Native Rust WebSocket client communicating directly with CEF's internal developer port with sub-millisecond roundtrips.
 - Domain Command Dispatch: Multiplexes commands across DOM, CSS, Network, Runtime, Page, Overlay, and Emulation domains without blocking UI threads.
 
-### 4. Permission-Governed KAGE Tool Bus & Cryptographic Audit Ledger
+### 4. Permission-Governed Arbelune Tool Bus & Cryptographic Audit Ledger
 - Two-Stage Execution Gate: Strict capability adjudication (ReadDOM, CaptureNetwork, EvaluateScript, MutateState) preceding any agentic or UI action.
 - Inviolable Audit Logging: Appends every action to an append-only SQLite audit database (security_audit.db) secured with SHA-256 chain hashes.
 
@@ -68,6 +76,6 @@ KAGE is constructed upon five foundational engineering invariants:
 
 ## Milestone Status & Verification
 
-- Phase 1 (Governance Subsystem): SEALED (100%) — Inviolable audit hashing, ToolBus policy adjudication, two-stage fail-closed execution, and LLM context sanitization.
-- Phase 2 (CEF Engine & Composition): SEALED (100%) — Real CEF 152 child HWND composition inside Tauri WebView2 chrome, CefPostTask(TID_UI) UI loop integration, live process tree verification, and formal 10-point release sandbox packaging gate CEF-03b-D.
-- Phase 3 (Browser Lifecycle & Control Plane): CONTROL-PLANE VERIFIED — 24/24 deterministic control-plane integration tests pass across tab management, profile isolation, and session persistence.
+- Phase 1 (Governance Subsystem): SEALED (100%): Inviolable audit hashing, ToolBus policy adjudication, two-stage fail-closed execution, and LLM context sanitization.
+- Phase 2 (CEF Engine & Composition): SEALED (100%): Real CEF 152 child HWND composition inside Tauri WebView2 chrome, CefPostTask(TID_UI) UI loop integration, live process tree verification, and formal 10-point release sandbox packaging gate CEF-03b-D.
+- Phase 3 (Browser Lifecycle & Control Plane): CONTROL-PLANE VERIFIED: 24/24 deterministic control-plane integration tests pass across tab management, profile isolation, and session persistence.
